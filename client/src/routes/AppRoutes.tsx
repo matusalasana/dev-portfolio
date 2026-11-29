@@ -30,6 +30,7 @@ import AdminProjects from "../pages/admin/AdminProjects";
 import AdminSkills from "../pages/admin/AdminSkills";
 import AdminExperiences from "../pages/admin/AdminExperiences";
 import AdminCertifications from "../pages/admin/AdminCertifications";
+import AdminCurrentlyWorking from "../pages/admin/AdminCurrentlyWorking";
 
 const VITE_ADMIN_LOGIN_URL = import.meta.env.VITE_ADMIN_LOGIN_URL;
 
@@ -123,6 +124,10 @@ export const router = createBrowserRouter([
           {
             path: "certifications",
             element: <AdminCertifications />,
+          },
+          {
+            path: "currently-working",
+            element: <AdminCurrentlyWorking />,
           },
         ],
       },

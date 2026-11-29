@@ -7,6 +7,7 @@ export const PORT = Number(process.env.PORT) || 3000;
 export const DATABASE_URL = process.env.DATABASE_URL;
 export const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN;
 export const SERVER_ORIGIN = process.env.SERVER_ORIGIN ||  "http://localhost:3000";
+export const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 
 // JWT 
 const jwtSecret = process.env.JWT_SECRET;

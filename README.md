@@ -1,219 +1,157 @@
-# SNX Portfolio
+# Sana Matusala — Developer Portfolio
 
-A full-stack developer portfolio with a public site (projects, blog, experience, skills, certifications, contact form) and a private admin dashboard for managing all of that content.
+A full-stack developer portfolio for showcasing projects, technical skills, professional experience, certifications, and writing. The site includes a private content-management dashboard backed by a REST API and PostgreSQL, so portfolio content can be updated without changing the frontend.
 
-**Live site:** [sana-matusala-portfolio.vercel.app](https://sana-matusala-portfolio.vercel.app)
+**Live portfolio:** [sana-matusala-portfolio.vercel.app](https://sana-matusala-portfolio.vercel.app)
 
----
+**Developer:** [Sana Matusala](https://github.com/matusalasana)
 
-## Features
+## Highlights
 
-### Public site
+- Responsive portfolio pages for projects, project details, blog posts, about, and contact.
+- Home page sections populated from backend data, including projects, skills, experience, certifications, recent posts, and current work.
+- Admin dashboard for creating, editing, and deleting portfolio content.
+- Protected write endpoints using cookie-based JWT authentication; public visitors can read published portfolio data.
+- Contact form with an admin inbox.
+- Markdown blog rendering, downloadable resume, image uploads through Cloudinary, and light, dark, and terminal themes.
+- PostgreSQL persistence with Drizzle ORM and Zod request validation.
 
-- Responsive UI with light/dark theme toggle
-- Home page with hero, summary, services, skills, experience, certifications, featured projects and recent blogs
-- Projects list and project detail pages
-- Blog list and article pages with Markdown rendering (sanitized with DOMPurify)
-- About and Contact pages with a message form
-- Downloadable resume
+## Technology
 
-### Admin dashboard
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod, Tailwind CSS 4, daisyUI |
+| Backend | Node.js, Express, TypeScript, Drizzle ORM, PostgreSQL, Zod |
+| Services | Neon PostgreSQL, Cloudinary |
+| Deployment | Vercel (client), Render (API) |
 
-- Cookie-based JWT authentication; the login page lives at a configurable URL
-- CRUD for projects, blogs, categories, skills, experiences and certifications
-- Inbox for messages sent through the contact form
-- Image uploads (thumbnails, screenshots) stored on Cloudinary
+## Repository layout
 
----
-
-## Tech stack
-
-| Layer      | Tools |
-| ---------- | ----- |
-| Frontend   | React 19, TypeScript, Vite, React Router 7, TanStack Query, React Hook Form + Zod, Tailwind CSS 4 + daisyUI, Framer Motion, Axios |
-| Backend    | Node.js, Express 4, TypeScript, Drizzle ORM, PostgreSQL (`pg` / Neon), JWT + bcrypt, Zod, Multer, Helmet, CORS |
-| Media      | Cloudinary |
-| Deployment | Vercel (frontend), Render (backend), Neon (PostgreSQL) |
-
----
-
-## Project structure
-
-```
-SNX/
-├── client/                  # React + Vite app
-│   ├── public/              # Static assets (photo, resume)
-│   ├── vercel.json          # Rewrites /api to the backend
-│   └── src/
-│       ├── api/             # Axios instance
-│       ├── components/      # admin/, auth/, common/, forms/, home/
-│       ├── context/         # Theme context
-│       ├── hooks/           # TanStack Query hooks per resource
-│       ├── layouts/
-│       ├── pages/           # public/ and admin/
-│       ├── routes/          # Router and protected routes
-│       ├── schema/          # Zod schemas
-│       └── types/
-│
-├── server/                  # Express API
-│   ├── drizzle.config.ts
-│   └── src/
-│       ├── configs/         # env and Cloudinary setup
-│       ├── db/              # Drizzle client, schema/, reset script
-│       ├── middleware/      # auth, upload, validation, logging
-│       ├── modules/         # auth, admin, projects, blogs, categories,
-│       │                    # skills, experiences, certifications, messages
-│       │                    #   each: controller / service / repository /
-│       │                    #         routes / validation
-│       ├── routes/          # Mounts all modules under /api/v1
-│       ├── app.ts
-│       └── server.ts
-│
-└── README.md
+```text
+client/  React + Vite application
+  public/  Portfolio photo and downloadable resume
+  src/
+    api/ components/ context/ hooks/ layouts/
+    pages/ routes/ schema/ styles/ types/ utils/
+server/  Express API
+  src/
+    configs/ db/ middleware/ modules/ routes/ templates/ utils/
 ```
 
----
+The API is organized by resource under `server/src/modules`. Each resource contains route, controller, service, repository, and validation modules where applicable. Client API hooks live under `client/src/hooks` and use TanStack Query to refresh resource data after changes.
 
-## Getting started
+## Run locally
 
-### Prerequisites
+### Requirements
 
-- Node.js 20+ and npm
-- A PostgreSQL database (a free [Neon](https://neon.tech) project works well)
-- A [Cloudinary](https://cloudinary.com) account for image uploads
+- Node.js 20 or newer and npm
+- PostgreSQL database (a [Neon](https://neon.tech) database is supported)
+- [Cloudinary](https://cloudinary.com) account for image uploads
 
-### 1. Clone and install
+### Install
 
 ```bash
-git clone https://github.com/matusalasana/SNX.git
-cd SNX
-
-cd client && npm install
-cd ../server && npm install
+git clone https://github.com/matusalasana/dev-portfolio.git
+cd dev-portfolio
+npm --prefix server install
+npm --prefix client install
 ```
 
-### 2. Configure environment variables
+### Configure the API
 
-**`server/.env`**
+Create `server/.env`:
 
-| Variable                | Required | Default                 | Description |
-| ----------------------- | -------- | ----------------------- | ----------- |
-| `JWT_SECRET`            | yes      | n/a                     | Secret used to sign auth tokens. The server refuses to start without it. |
-| `DATABASE_URL`          | yes      | n/a                     | PostgreSQL connection string |
-| `CLIENT_ORIGIN`         | yes      | n/a                     | Allowed frontend origin for CORS, e.g. `http://localhost:5173` |
-| `CLOUDINARY_CLOUD_NAME` | yes      | n/a                     | Cloudinary credentials |
-| `CLOUDINARY_API_KEY`    | yes      | n/a                     | |
-| `CLOUDINARY_API_SECRET` | yes      | n/a                     | |
-| `PORT`                  | no       | `3000`                  | API port |
-| `SERVER_ORIGIN`         | no       | `http://localhost:3000` | Public URL of the API |
-| `COOKIE_MAX_AGE`        | no       | 7 days (ms)             | Auth cookie lifetime in milliseconds |
-| `PWD_SALT_ROUNDS`       | no       | `12`                    | bcrypt salt rounds |
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Yes | — | PostgreSQL connection string |
+| `JWT_SECRET` | Yes | — | Secret for signing authentication tokens |
+| `ADMIN_EMAIL` | Yes for current-work management | — | Email address authorized to manage the home-page current-work items |
+| `CLIENT_ORIGIN` | Yes | — | Allowed frontend origin, such as `http://localhost:5173` |
+| `CLOUDINARY_CLOUD_NAME` | Yes | — | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Yes | — | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Yes | — | Cloudinary API secret |
+| `PORT` | No | `3000` | API listening port |
+| `SERVER_ORIGIN` | No | `http://localhost:3000` | Public API origin |
+| `COOKIE_MAX_AGE` | No | 7 days | Authentication cookie lifetime in milliseconds |
+| `PWD_SALT_ROUNDS` | No | `12` | bcrypt password-hash cost |
 
-**`client/.env`**
+The client uses `/api/v1` in production and `http://localhost:3000/api/v1` in development. Set `VITE_ADMIN_LOGIN_URL` in `client/.env` to choose the login path; the default is not configured in source, so define a path such as `/your-login-path` for local work.
+
+### Initialize the database
+
+From `server/`, push the Drizzle schema to your configured database:
 
 ```bash
-VITE_ADMIN_LOGIN_URL=/your-secret-login-path
+npm run push
 ```
 
-The API base URL is not an environment variable. In development the client calls `http://localhost:3000/api/v1`. In production it calls `/api/v1`, which `client/vercel.json` rewrites to the backend so that auth cookies stay first-party.
+Alternatively, generate and apply migrations with `npm run generate` and `npm run migrate`. The schema push includes the `currently_working` table used by the home-page section. `npm run schema:drop` destructively drops and recreates the public database schema; do not run it against data you need.
 
-### 3. Set up the database
+### Start development servers
 
-From `server/`:
-
-```bash
-npm run push        # push the Drizzle schema to the database
-# or
-npm run generate    # generate SQL migrations
-npm run migrate     # apply migrations
-```
-
-`npm run schema:drop` drops and recreates the `public` schema. It deletes all data, so use it only on a database you can afford to wipe.
-
-### 4. Run locally
+Run each command in its own terminal:
 
 ```bash
-# terminal 1: API on http://localhost:3000
 cd server && npm run dev
-
-# terminal 2: client on http://localhost:5173
 cd client && npm run dev
 ```
 
----
+The API is available at `http://localhost:3000`; Vite serves the client at `http://localhost:5173`.
+
+## Content management and API
+
+All API routes are mounted at `/api/v1`. Resource reads are public. Creating, updating, or deleting content requires a valid authentication cookie.
+
+| Resource | Endpoint |
+| --- | --- |
+| Authentication | `/auth` |
+| Projects | `/projects` |
+| Categories | `/categories` |
+| Blog posts | `/blogs` |
+| Skills | `/skills` |
+| Experience | `/experiences` |
+| Certifications | `/certifications` |
+| Current work | `/currently-working` |
+| Contact messages | `/messages` |
+| Admin dashboard data | `/admin` |
+
+The admin dashboard is available under `/admin` after authentication. Set `ADMIN_EMAIL` to the administrator account’s email before using **Currently Working** to add, edit, remove, and order items displayed in the home-page section. Read access stays public; create, update, and delete requests are restricted on the API to that configured administrator.
+
+Image uploads use Multer and Cloudinary. The database stores the resulting asset URLs rather than local uploaded files.
 
 ## Scripts
 
-### Client (`client/`)
+### Client
 
-| Command           | Description |
-| ----------------- | ----------- |
-| `npm run dev`     | Start the Vite dev server |
-| `npm run build`   | Production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint`    | Run ESLint |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create the production client build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
-### Server (`server/`)
+### Server
 
-| Command              | Description |
-| -------------------- | ----------- |
-| `npm run dev`        | Start with `tsx watch` |
-| `npm run build`      | Bundle with `tsup` into `dist/` |
-| `npm start`          | Run the built server |
-| `npm run check`      | Type-check without emitting |
-| `npm run generate`   | Generate Drizzle migrations |
-| `npm run migrate`    | Apply migrations |
-| `npm run push`       | Push schema directly to the database |
-| `npm run schema:drop`| Drop and recreate the `public` schema |
-
----
-
-## API overview
-
-All routes are mounted under `/api/v1`:
-
-`/auth` · `/projects` · `/categories` · `/blogs` · `/skills` · `/experiences` · `/certifications` · `/messages` · `/admin`
-
-Read endpoints are public. Write endpoints require a valid auth cookie issued by `/auth`.
-
----
-
-## Media management
-
-Uploads go through Multer to Cloudinary. Project and blog thumbnails and project screenshots are stored there, and only the resulting URLs are saved in the database.
-
----
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the API with `tsx watch` |
+| `npm run build` | Bundle the API into `dist/` |
+| `npm start` | Run the built API |
+| `npm run check` | Type-check without emitting files |
+| `npm run generate` | Generate Drizzle migrations |
+| `npm run migrate` | Apply migrations |
+| `npm run push` | Push the Drizzle schema to PostgreSQL |
 
 ## Deployment
 
-- **Frontend:** Vercel, with the project root set to `client/`
-- **Backend:** Render, running `npm run build` then `npm start` in `server/`
-- **Database:** Neon PostgreSQL
-
-Set the server environment variables on Render and `VITE_ADMIN_LOGIN_URL` on Vercel. Update the rewrite destination in `client/vercel.json` if the backend URL changes.
-
----
-
-## Roadmap
-
-- Search and project filtering
-- Blog comments
-- Analytics dashboard
-- Newsletter integration
-- Internationalization (i18n)
-- Automated tests
-
----
-
-## Contributing
-
-Issues and pull requests are welcome. Fork the repo, create a branch, and open a PR.
-
----
+- Deploy `client/` to Vercel and configure its API rewrite in `client/vercel.json`.
+- Deploy `server/` to a Node.js host such as Render with build command `npm run build` and start command `npm start`.
+- Configure the API environment variables on the backend host and set `VITE_ADMIN_LOGIN_URL` for the frontend build.
+- Use a managed PostgreSQL database such as Neon and configure Cloudinary credentials for media uploads.
 
 ## Contact
 
-[Website](https://sana-matusala-portfolio.vercel.app) ·
-[GitHub](https://github.com/matusalasana) ·
-[LinkedIn](https://www.linkedin.com/in/sana-matusala-b111a7366) ·
-[Telegram](https://t.me/sana1514)
+- Portfolio: [sana-matusala-portfolio.vercel.app](https://sana-matusala-portfolio.vercel.app)
+- GitHub: [github.com/matusalasana](https://github.com/matusalasana)
+- LinkedIn: [linkedin.com/in/sana-matusala-b111a7366](https://www.linkedin.com/in/sana-matusala-b111a7366)
+- Telegram: [t.me/sana1514](https://t.me/sana1514)

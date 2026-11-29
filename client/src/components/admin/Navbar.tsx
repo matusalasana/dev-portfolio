@@ -14,6 +14,7 @@ import {
   Award,
   Tag,
   X,
+  Activity,
 } from "lucide-react";
 
 const navItems = [
@@ -25,6 +26,7 @@ const navItems = [
   { label: "Experiences", to: "/admin/experiences", icon: Briefcase },
   { label: "Categories", to: "/admin/categories", icon: Tag },
   { label: "Certifications", to: "/admin/certifications", icon: Award },
+  { label: "Currently Working", to: "/admin/currently-working", icon: Activity },
 ];
 
 export default function AdminNavbar() {

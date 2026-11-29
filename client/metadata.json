@@ -1,6 +1,6 @@
 {
-  "name": "SNX Portfolio",
-  "description": "A highly modern, full-stack MVP developer portfolio built with the PERN stack, Neon Serverless PostgreSQL and REST API architecture.",
+  "name": "Sana Matusala | Developer Portfolio",
+  "description": "A full-stack developer portfolio featuring projects, skills, experience, certifications, writing, and an admin-managed content platform.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

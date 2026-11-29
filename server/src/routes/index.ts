@@ -8,6 +8,7 @@ import messageRoutes from '../modules/messages/messages.routes';
 import categoryRoutes from '../modules/categories/categories.routes';
 import certificateRoutes from '../modules/certifications/certifications.routes';
 import adminRoutes from '../modules/admin/admin.routes';
+import currentlyWorkingRoutes from '../modules/currently-working/currently-working.routes';
 
 const router = Router();
 
@@ -19,6 +20,7 @@ router.use('/skills', skillRoutes);
 router.use('/experiences', experienceRoutes);
 router.use('/messages', messageRoutes);
 router.use('/certifications', certificateRoutes);
+router.use('/currently-working', currentlyWorkingRoutes);
 
 router.use('/admin', adminRoutes);
 
