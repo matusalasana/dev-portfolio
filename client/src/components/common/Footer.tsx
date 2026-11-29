@@ -1,81 +1,124 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  Github,
+  Linkedin,
+  Mail,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+
+const navigation = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Projects", to: "/projects" },
+  { label: "Writing", to: "/blog" },
+];
+
+const socials = [
+  {
+    label: "GitHub",
+    href: "https://github.com/matusalasana",
+    icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/sana-matusala-b111a7366",
+    icon: Linkedin,
+  },
+  {
+    label: "Email",
+    href: "mailto:matusalasana@gmail.com",
+    icon: Mail,
+  },
+];
 
 export default function Footer() {
-  const iconClass = `
-    group
-    rounded-xl
-    border border-border
-    bg-card
-    p-3
-    text-secondary
-    transition-all duration-300
-    hover:-translate-y-1
-    hover:border-primary/40
-    hover:bg-primary/5
-    hover:text-primary
-  `;
-
   return (
-    <footer className="relative border-t border-border bg-background">
-      {/* Subtle brand glow */}
-      <div
-        className="
-          pointer-events-none
-          absolute inset-0
-          -z-10
-          bg-[radial-gradient(circle_at_bottom,var(--color-primary)/8%,transparent_60%)]
-        "
-      />
+    <footer className="relative overflow-hidden border-t-[3px] border-ink bg-background">
+      <div className="absolute left-0 top-0 h-1 w-full bg-primary" />
 
-      {/* Top accent */}
-      <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-
-      <div className="container-custom flex flex-col items-center justify-between gap-8 py-10 md:flex-row">
-        {/* Left */}
-        <div className="text-center md:text-left">
-          <h3 className="text-lg font-semibold tracking-tight text-content">
+      <div className="container-custom grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1fr] lg:gap-16 lg:py-16">
+        <div className="md:col-span-2 lg:col-span-1">
+          <Link
+            to="/"
+            className="heading inline-flex items-center gap-2 text-2xl"
+            aria-label="Sana Matusala home"
+          >
+            <span className="flex size-10 items-center justify-center border-[3px] border-ink bg-accent text-base text-on-accent shadow-neo-sm">
+              S
+            </span>
             Sana <span className="text-primary">Matusala</span>
-          </h3>
-
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-secondary">
-            Full-stack developer building modern, fast and scalable web
-            experiences with React, TypeScript, Node.js and PostgreSQL.
+          </Link>
+          <p className="mt-5 max-w-md leading-7 text-secondary">
+            Full-stack developer building thoughtful digital experiences with
+            React, TypeScript, Node.js, and PostgreSQL.
           </p>
 
-          <p className="mt-3 text-xs text-secondary">
-            © {new Date().getFullYear()} All rights reserved.
-          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                aria-label={label}
+                className="flex size-11 items-center justify-center border-2 border-ink bg-card text-secondary shadow-neo-sm transition-all hover:-translate-y-1 hover:bg-accent hover:text-on-accent"
+              >
+                <Icon className="size-5" />
+              </a>
+            ))}
+          </div>
         </div>
 
-        {/* Social links */}
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/matusalasana"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className={iconClass}
-          >
-            <Github className="size-5 transition-transform duration-300 group-hover:scale-110" />
-          </a>
+        <nav aria-label="Footer navigation">
+          <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-secondary">
+            Explore
+          </h2>
+          <ul className="space-y-3">
+            {navigation.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="group inline-flex items-center gap-2 font-semibold text-content transition-colors hover:text-primary"
+                >
+                  <ArrowRight className="size-3 -translate-x-1 text-primary opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <a
-            href="https://www.linkedin.com/in/sana-matusala-b111a7366"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className={iconClass}
+        <div className="border-[3px] border-ink bg-accent p-6 text-on-accent shadow-neo">
+          <p className="text-xs font-bold uppercase tracking-[0.2em]">
+            Have a project in mind?
+          </p>
+          <h2 className="heading mt-3 text-2xl text-on-accent">
+            Let’s make something useful.
+          </h2>
+          <Link
+            to="/contact"
+            className="btn mt-5 border-ink bg-card text-content shadow-neo-sm hover:bg-accent-2"
           >
-            <Linkedin className="size-5 transition-transform duration-300 group-hover:scale-110" />
-          </a>
+            Start a conversation
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </div>
 
-          <a
-            href="mailto:matusalasana@gmail.com"
-            aria-label="Email"
-            className={iconClass}
+      <div className="border-t-[3px] border-ink bg-muted">
+        <div className="container-custom flex flex-col items-center justify-between gap-4 py-5 text-sm text-secondary sm:flex-row">
+          <p>© {new Date().getFullYear()} Sana Matusala. Built with care.</p>
+          <button
+            type="button"
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="inline-flex items-center gap-2 font-bold text-content transition-colors hover:text-primary"
           >
-            <Mail className="size-5 transition-transform duration-300 group-hover:scale-110" />
-          </a>
+            Back to top
+            <ArrowUp className="size-4" />
+          </button>
         </div>
       </div>
     </footer>
