@@ -49,12 +49,11 @@ app.use(view());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true, limit: "16kb" }));
 
-app.get("/", (_req, res) => {
+app.get("/api/v1/health", (_req, res) => {
   res.status(200).send(appTemplate())
 })
-
-app.get("/api/v1", (_req, res) => {
+app.get("/health", (_req, res) => {
   res.status(200).send(appTemplate())
-})
+});
 
 app.use("/api/v1", routes);
