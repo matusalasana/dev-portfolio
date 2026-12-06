@@ -1,124 +1,112 @@
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import SectionTitle from "../common/SectionTitle";
 
 const services = [
   {
-    title: "Full-Stack Web Apps",
-    desc: "End-to-end web applications with React frontends, Node.js backends, and robust database architectures built to scale.",
-    tags: ["React", "Node.js", "PostgreSQL", "MongoDB", "Express"],
+    title: "Full-stack web development",
+    description:
+      "Build a complete web product, from a clear, responsive interface to dependable server-side features.",
+    technologies: ["React", "TypeScript", "Node.js", "PostgreSQL"],
   },
   {
-    title: "Frontend Development",
-    desc: "Pixel-perfect, responsive user interfaces with smooth animations, modern design systems, and a mobile-first approach.",
-    tags: ["React", "Tailwind CSS", "Framer Motion"],
+    title: "Frontend development",
+    description:
+      "Turn designs and product ideas into accessible, responsive experiences that feel polished on every screen.",
+    technologies: ["React", "TypeScript", "Tailwind CSS"],
   },
   {
-    title: "Backend & APIs",
-    desc: "Secure RESTful APIs and server-side logic with authentication, database integration, and scalable architecture.",
-    tags: ["Node.js", "Express", "REST API", "JWT"],
-  },
-  {
-    title: "Database Design",
-    desc: "Optimized database schemas, complex queries, and data management for both SQL and NoSQL databases.",
-    tags: ["MongoDB", "PostgreSQL"],
-  },
-  {
-    title: "AI Integration",
-    desc: "AI-powered features including chatbots, intelligent automation, summarization, and custom AI workflows.",
-    tags: ["OpenAI", "Gemini API"],
-  },
-  {
-    title: "Deployment & DevOps",
-    desc: "Production deployments with CI/CD, version control, cloud platforms, and Linux server management.",
-    tags: ["Git", "Vercel", "Netlify", "Linux"],
+    title: "Backend & API development",
+    description:
+      "Create the APIs, data models, and integrations that help an application work reliably end to end.",
+    technologies: ["Node.js", "REST APIs", "PostgreSQL"],
   },
 ];
 
-const Services = () => {
+const process = [
+  {
+    title: "Understand",
+    description: "Align on the goal, audience, constraints, and what success means.",
+  },
+  {
+    title: "Plan",
+    description: "Agree on scope, technical direction, and practical milestones.",
+  },
+  {
+    title: "Build",
+    description: "Develop the solution in focused steps and share progress along the way.",
+  },
+  {
+    title: "Refine",
+    description: "Test the experience, incorporate feedback, and prepare the final handoff.",
+  },
+];
+
+export default function Services() {
   return (
-    <section id="services" className="container-custom py-24">
-      {/* Header */}
-      <div className="mb-14 max-w-3xl">
-        <span className="badge mb-4 border border-border text-primary">
-          Services & Skills
-        </span>
+    <section
+      id="services"
+      className="container-custom border-t border-border py-24"
+    >
+      <SectionTitle
+        eyebrow="Services & process"
+        title="From first idea to finished product."
+        description="Practical full-stack support for teams and people building useful web products. We’ll agree on the scope and priorities before work begins."
+      />
 
-        <h2 className="text-4xl font-black tracking-tight text-content md:text-6xl">
-          Building Digital{" "}
-          <span className="block text-gradient">
-            Experiences
-          </span>
-        </h2>
-
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary">
-          From modern user interfaces to scalable backend systems, I build
-          complete web applications designed for performance, usability, and
-          growth.
-        </p>
-      </div>
-
-      {/* Services Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-3">
         {services.map((service, index) => (
-          <motion.div
+          <motion.article
             key={service.title}
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.5,
-              delay: index * 0.08,
-            }}
-            className="
-              card
-              group
-              relative
-              overflow-hidden
-              transition-all
-              duration-300
-              hover:-translate-y-2
-              hover:border-primary
-            "
+            transition={{ duration: 0.4, delay: index * 0.08 }}
+            className="card"
           >
-            {/* Brand Glow */}
-            <div className="pointer-events-none absolute -right-16 -top-16 size-32 rounded-full bg-primary/10 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-            <div className="relative z-10">
-              <h3 className="mb-3 text-lg font-semibold tracking-tight text-content">
-                {service.title}
-              </h3>
-
-              <p className="mb-6 text-sm leading-7 text-secondary">
-                {service.desc}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2">
-                {service.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="
-                      rounded-full
-                      border border-border
-                      bg-muted
-                      px-3 py-1
-                      text-xs
-                      text-secondary
-                      transition-colors
-                      duration-200
-                      hover:border-primary/30
-                      hover:text-primary
-                    "
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+            <h3 className="heading text-xl">{service.title}</h3>
+            <p className="mt-3 leading-7 text-secondary">
+              {service.description}
+            </p>
+            <ul
+              className="mt-5 flex flex-wrap gap-2"
+              aria-label={`${service.title} technologies`}
+            >
+              {service.technologies.map((technology) => (
+                <li key={technology} className="badge">
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          </motion.article>
         ))}
       </div>
+
+      <div className="mt-16">
+        <h3 className="heading mb-6 text-2xl">A clear, collaborative process</h3>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {process.map((step, index) => (
+            <li
+              key={step.title}
+              className="border-[3px] border-ink bg-card p-5 shadow-neo"
+            >
+              <span className="text-xs font-black uppercase tracking-widest text-primary">
+                Step 0{index + 1}
+              </span>
+              <h4 className="heading mt-3 text-lg">{step.title}</h4>
+              <p className="mt-2 text-sm leading-6 text-secondary">
+                {step.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <Link to="/contact" className="btn-primary mt-8">
+        Discuss a project
+        <ArrowRight className="size-4" />
+      </Link>
     </section>
   );
-};
-
-export default Services;
+}
