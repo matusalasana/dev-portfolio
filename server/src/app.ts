@@ -6,7 +6,7 @@ import { view } from "./middleware/console.middleware.js";
 import { CLIENT_ORIGIN } from "./configs/env.js";
 import { appTemplate } from "./templates/appTemplate.js";
 
-export const app = express();
+const app = express();
 
 app.set("trust proxy", 1);
 
@@ -57,3 +57,5 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/v1", routes);
+
+export default app;
