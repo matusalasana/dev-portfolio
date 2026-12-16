@@ -55,9 +55,6 @@ app.get("/api/v1/health", (_req, res) => {
 app.get("/health", (_req, res) => {
   res.status(200).send(appTemplate())
 });
-app.use("/", (_req, res) => {
-  res.status(200).send(appTemplate())
-});
 
 app.use("/api/v1", routes);
 
