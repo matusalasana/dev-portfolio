@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import { AuthService } from './auth.service';
+import { AuthService } from './auth.service.js';
 import {
   NODE_ENV,
   COOKIE_MAX_AGE
-} from "../../configs/env"
+} from "../../configs/env.js"
 
 const login = async (req: Request, res: Response) => {
   try {

@@ -1,6 +1,6 @@
-import { db } from "../../db";
-import { blogs } from "../../db/schema/blogs";
-import { categories } from "../../db/schema/categories";
+import { db } from "../../db/index.js";
+import { blogs } from "../../db/schema/blogs.js";
+import { categories } from "../../db/schema/categories.js";
 
 import {
   desc,
@@ -8,7 +8,7 @@ import {
   and
 } from "drizzle-orm";
 
-import type { BlogFilters } from "./blogs.service";
+import type { BlogFilters } from "./blogs.service.js";
 
 export type BlogInsert = typeof blogs.$inferInsert;
 

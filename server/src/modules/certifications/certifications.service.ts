@@ -1,9 +1,9 @@
 import { CertificationsRepository }
-from "./certifications.repository";
+from "./certifications.repository.js";
 
 import {
   CreateCertificationInput,
-} from "./certifications.validation";
+} from "./certifications.validation.js";
 
 const getAllCertifications =
   async () => {

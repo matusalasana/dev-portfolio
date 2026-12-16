@@ -1,21 +1,21 @@
 import { Router } from "express";
 
 import { BlogsController }
-from "./blogs.controller";
+from "./blogs.controller.js";
 
 import { requireAuth }
-from "../../middleware/auth.middleware";
+from "../../middleware/auth.middleware.js";
 
 import { upload }
-from "../../middleware/upload.middleware";
+from "../../middleware/upload.middleware.js";
 
 import { validate }
-from "../../middleware/validation.middleware";
+from "../../middleware/validation.middleware.js";
 
 import {
   createBlogSchema,
   updateBlogSchema,
-} from "./blogs.validation";
+} from "./blogs.validation.js";
 
 const router = Router();
 

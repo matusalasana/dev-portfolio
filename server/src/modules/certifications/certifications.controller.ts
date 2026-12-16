@@ -4,7 +4,7 @@ import {
 } from "express";
 
 import { CertificationsService }
-from "./certifications.service";
+from "./certifications.service.js";
 
 const getCertifications = async (
   _: Request,

@@ -1,8 +1,8 @@
-import { CurrentlyWorkingRepository } from "./currently-working.repository";
+import { CurrentlyWorkingRepository } from "./currently-working.repository.js";
 import type {
   CreateCurrentlyWorkingInput,
   UpdateCurrentlyWorkingInput,
-} from "./currently-working.validation";
+} from "./currently-working.validation.js";
 
 const getItems = () => CurrentlyWorkingRepository.findAll();
 

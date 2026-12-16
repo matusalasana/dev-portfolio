@@ -1,12 +1,12 @@
 import { Router } from "express";
-import { requireAuth } from "../../middleware/auth.middleware";
-import { requireAdmin } from "../../middleware/admin.middleware";
-import { validate } from "../../middleware/validation.middleware";
-import { CurrentlyWorkingController } from "./currently-working.controller";
+import { requireAuth } from "../../middleware/auth.middleware.js";
+import { requireAdmin } from "../../middleware/admin.middleware.js";
+import { validate } from "../../middleware/validation.middleware.js";
+import { CurrentlyWorkingController } from "./currently-working.controller.js";
 import {
   createCurrentlyWorkingSchema,
   updateCurrentlyWorkingSchema,
-} from "./currently-working.validation";
+} from "./currently-working.validation.js";
 
 const router = Router();
 

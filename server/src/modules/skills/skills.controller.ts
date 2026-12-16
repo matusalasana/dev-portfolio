@@ -4,7 +4,7 @@ import {
 } from "express";
 
 import { SkillsService }
-from "./skills.service";
+from "./skills.service.js";
 
 const getSkills = async (
   _: Request,

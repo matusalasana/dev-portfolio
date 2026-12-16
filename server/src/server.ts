@@ -1,9 +1,9 @@
 import express from 'express';
 import path from 'path';
 import dotenv from 'dotenv';
-import { PORT, NODE_ENV, CLIENT_ORIGIN } from "./configs/env"
-import { connectDB } from "./db"
-import { app } from './app';
+import { PORT, NODE_ENV, CLIENT_ORIGIN } from "./configs/env.js"
+import { connectDB } from "./db/index.js"
+import { app } from './app.js';
 
 async function startServer() {
   

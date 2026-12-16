@@ -2,20 +2,20 @@ import { Router } from "express";
 
 import {
   CertificationsController,
-} from "./certifications.controller";
+} from "./certifications.controller.js";
 
 import {
   requireAuth,
-} from "../../middleware/auth.middleware";
+} from "../../middleware/auth.middleware.js";
 
 import {
   validate,
-} from "../../middleware/validation.middleware";
+} from "../../middleware/validation.middleware.js";
 
 import {
   createCertificationSchema,
   updateCertificationSchema,
-} from "./certifications.validation";
+} from "./certifications.validation.js";
 
 const router = Router();
 

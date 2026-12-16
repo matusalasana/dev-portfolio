@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { CurrentlyWorkingService } from "./currently-working.service";
+import { CurrentlyWorkingService } from "./currently-working.service.js";
 
 const getItems = async (_: Request, res: Response) => {
   try {

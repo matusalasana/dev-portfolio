@@ -1,9 +1,9 @@
 import { CategoriesRepository }
-from "./categories.repository";
+from "./categories.repository.js";
 
 import {
   CreateCategoryInput,
-} from "./categories.validation";
+} from "./categories.validation.js";
 
 const getAllCategories =
   async () => {

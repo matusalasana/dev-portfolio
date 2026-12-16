@@ -1,18 +1,18 @@
 import { Router } from "express";
 
 import { ExperiencesController }
-from "./experiences.controller";
+from "./experiences.controller.js";
 
 import { requireAuth }
-from "../../middleware/auth.middleware";
+from "../../middleware/auth.middleware.js";
 
 import { validate }
-from "../../middleware/validation.middleware";
+from "../../middleware/validation.middleware.js";
 
 import {
   createExperienceSchema,
   updateExperienceSchema
-} from "./experiences.validation";
+} from "./experiences.validation.js";
 
 const router = Router();
 

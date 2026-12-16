@@ -4,7 +4,7 @@ import {
 } from "express";
 
 import { ExperiencesService }
-from "./experiences.service";
+from "./experiences.service.js";
 
 const getExperiences = async (
   _: Request,

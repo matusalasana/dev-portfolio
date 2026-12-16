@@ -1,9 +1,9 @@
-import { AuthRepository } from './auth.repository';
-import { comparePassword, hashPassword, generateToken } from '../../utils/auth';
+import { AuthRepository } from './auth.repository.js';
+import { comparePassword, hashPassword, generateToken } from '../../utils/auth.js';
 import { 
   RegisterInput,
   LoginInput
-} from "./auth.validation"
+} from "./auth.validation.js"
 
 const loginUser = async (
   data: LoginInput ) => {

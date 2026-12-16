@@ -1,5 +1,5 @@
-import { db } from "../../db";
-import { experiences } from "../../db/schema/experiences";
+import { db } from "../../db/index.js";
+import { experiences } from "../../db/schema/experiences.js";
 
 import {
   desc,
@@ -8,7 +8,7 @@ import {
 
 import {
   CreateExperienceInput,
-} from "./experiences.validation";
+} from "./experiences.validation.js";
 
 const findAll = async () => {
   return db

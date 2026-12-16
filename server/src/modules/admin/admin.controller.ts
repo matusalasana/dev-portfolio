@@ -3,7 +3,7 @@ import {
   Response,
 } from "express";
 
-import { AdminService } from "./admin.service";
+import { AdminService } from "./admin.service.js";
 
 const getAllBlogs = async (
   req: Request,

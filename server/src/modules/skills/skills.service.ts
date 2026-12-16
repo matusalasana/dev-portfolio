@@ -1,11 +1,11 @@
 import { SkillsRepository }
-from "./skills.repository";
+from "./skills.repository.js";
 
-import type { skills } from "../../db/schema/skills";
+import type { skills } from "../../db/schema/skills.js";
 import {
   CreateSkillInput,
   UpdateSkillInput,
-} from "./skills.validation";
+} from "./skills.validation.js";
 
 const getSkills =
   async () => {

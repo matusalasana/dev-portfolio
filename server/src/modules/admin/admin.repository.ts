@@ -1,6 +1,6 @@
-import { db } from "../../db";
-import { blogs } from "../../db/schema/blogs";
-import { categories } from "../../db/schema/categories";
+import { db } from "../../db/index.js";
+import { blogs } from "../../db/schema/blogs.js";
+import { categories } from "../../db/schema/categories.js";
 
 import {
   desc,
@@ -10,7 +10,7 @@ import {
 import {
   CreateBlogInput,
   UpdateBlogInput,
-} from "../blogs/blogs.validation";
+} from "../blogs/blogs.validation.js";
 
 export const AdminRepository = {
   getAllBlogs: async () => {

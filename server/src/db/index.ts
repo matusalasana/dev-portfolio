@@ -1,7 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { Pool } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";
-import { DATABASE_URL } from "../configs/env";
+import { DATABASE_URL } from "../configs/env.js";
 
 if (!DATABASE_URL) {
   throw new Error("DATABASE_URL is not defined");

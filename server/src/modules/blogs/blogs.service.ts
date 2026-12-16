@@ -1,12 +1,12 @@
-import { BlogsRepository } from "./blogs.repository";
-import { uploadToCloudinary } from "../../utils/cloudinary"
-import { createBlogSchema, updateBlogSchema } from "./blogs.validation"
+import { BlogsRepository } from "./blogs.repository.js";
+import { uploadToCloudinary } from "../../utils/cloudinary.js"
+import { createBlogSchema, updateBlogSchema } from "./blogs.validation.js"
 
-import type { BlogInsert } from "./blogs.repository";
+import type { BlogInsert } from "./blogs.repository.js";
 import type {
   CreateBlogInput,
   UpdateBlogInput,
-} from "./blogs.validation";
+} from "./blogs.validation.js";
 
 export type BlogFilters = {
   featured?: boolean;

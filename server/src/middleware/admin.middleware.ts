@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { ADMIN_EMAIL } from "../configs/env";
+import { ADMIN_EMAIL } from "../configs/env.js";
 
 export const requireAdmin = (
   req: Request,

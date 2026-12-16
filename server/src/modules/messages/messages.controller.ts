@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { MessagesService } from './messages.service';
-import { createMessageSchema } from './messages.validation';
+import { MessagesService } from './messages.service.js';
+import { createMessageSchema } from './messages.validation.js';
 
 const getMessages = async (req: Request, res: Response): Promise<void> => {
   try {

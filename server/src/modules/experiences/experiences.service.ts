@@ -1,11 +1,11 @@
 import { ExperiencesRepository }
-from "./experiences.repository";
+from "./experiences.repository.js";
 
-import type { experiences } from "../../db/schema/experiences";
+import type { experiences } from "../../db/schema/experiences.js";
 import {
   CreateExperienceInput,
   UpdateExperienceInput,
-} from "./experiences.validation";
+} from "./experiences.validation.js";
 
 const getAllExperiences =
   async () => {

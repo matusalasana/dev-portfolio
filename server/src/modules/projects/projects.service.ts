@@ -1,11 +1,11 @@
-import { ProjectsRepository } from "./projects.repository";
+import { ProjectsRepository } from "./projects.repository.js";
 import {
   CreateProjectInput,
   UpdateProjectInput,
   createProjectSchema
-} from "./projects.validation";
-import { uploadToCloudinary } from "../../utils/cloudinary";
-import type { projects } from "../../db/schema/projects";
+} from "./projects.validation.js";
+import { uploadToCloudinary } from "../../utils/cloudinary.js";
+import type { projects } from "../../db/schema/projects.js";
 
 // GET ALL
 const getProjects = async () => {

@@ -1,11 +1,11 @@
-import { db } from "../../db";
-import { projects } from "../../db/schema/projects";
-import { categories } from "../../db/schema/categories";
+import { db } from "../../db/index.js";
+import { projects } from "../../db/schema/projects.js";
+import { categories } from "../../db/schema/categories.js";
 import { desc, eq } from "drizzle-orm";
 import {
   CreateProjectInput,
   UpdateProjectInput,
-} from "./projects.validation";
+} from "./projects.validation.js";
 
 type ProjectInsert = typeof projects.$inferInsert;
 

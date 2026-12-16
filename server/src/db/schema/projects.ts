@@ -8,7 +8,7 @@ import {
   pgTable,
 } from "drizzle-orm/pg-core";
 
-import { categories } from "./categories";
+import { categories } from "./categories.js";
 
 export const projects = pgTable("projects", {
   id: uuid("id").defaultRandom().primaryKey(),

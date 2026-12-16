@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
-import { ProjectsService } from "./projects.service";
+import { ProjectsService } from "./projects.service.js";
 import {
   createProjectSchema
-} from "./projects.validation";
+} from "./projects.validation.js";
 
 // GET ALL
 const getProjects = async (_: Request, res: Response) => {

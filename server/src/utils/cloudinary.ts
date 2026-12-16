@@ -1,5 +1,5 @@
 import type { UploadApiResponse } from "cloudinary";
-import cloudinary from "../configs/cloudinary";
+import cloudinary from "../configs/cloudinary.js";
 
 type ResourceType = "image" | "video" | "raw" | "auto";
 

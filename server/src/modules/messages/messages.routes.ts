@@ -1,18 +1,18 @@
 import { Router } from "express";
 
 import { MessagesController }
-from "./messages.controller";
+from "./messages.controller.js";
 
 import { requireAuth }
-from "../../middleware/auth.middleware";
+from "../../middleware/auth.middleware.js";
 
 import { validate }
-from "../../middleware/validation.middleware";
+from "../../middleware/validation.middleware.js";
 
 import {
   createMessageSchema,
   updateMessageSchema,
-} from "./messages.validation";
+} from "./messages.validation.js";
 
 const router = Router();
 

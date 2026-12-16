@@ -1,6 +1,6 @@
-import { db } from "../../db";
-import { skills } from "../../db/schema/skills";
-import { categories } from "../../db/schema/categories";
+import { db } from "../../db/index.js";
+import { skills } from "../../db/schema/skills.js";
+import { categories } from "../../db/schema/categories.js";
 
 import {
   asc,
@@ -9,7 +9,7 @@ import {
 
 import {
   CreateSkillInput,
-} from "./skills.validation";
+} from "./skills.validation.js";
 
 const findAll = async () => {
   const result = await db

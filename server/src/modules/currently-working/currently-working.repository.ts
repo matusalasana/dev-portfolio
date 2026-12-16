@@ -1,10 +1,10 @@
 import { asc, eq } from "drizzle-orm";
-import { db } from "../../db";
-import { currentlyWorking } from "../../db/schema/currently-working";
+import { db } from "../../db/index.js";
+import { currentlyWorking } from "../../db/schema/currently-working.js";
 import type {
   CreateCurrentlyWorkingInput,
   UpdateCurrentlyWorkingInput,
-} from "./currently-working.validation";
+} from "./currently-working.validation.js";
 
 const findAll = async () =>
   db

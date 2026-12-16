@@ -1,9 +1,9 @@
 import { MessagesRepository }
-from "./messages.repository";
+from "./messages.repository.js";
 
 import {
   CreateMessageInput,
-} from "./messages.validation";
+} from "./messages.validation.js";
 
 const getAllMessages =
   async () => {

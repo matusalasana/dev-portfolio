@@ -1,5 +1,5 @@
-import { db } from "../../db";
-import { messages } from "../../db/schema/messages";
+import { db } from "../../db/index.js";
+import { messages } from "../../db/schema/messages.js";
 
 import {
   desc,
@@ -8,7 +8,7 @@ import {
 
 import {
   CreateMessageInput,
-} from "./messages.validation";
+} from "./messages.validation.js";
 
 const findAll = async () => {
   return db

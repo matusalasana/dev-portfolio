@@ -1,18 +1,18 @@
 import { Router } from "express";
 
 import { SkillsController }
-from "./skills.controller";
+from "./skills.controller.js";
 
 import { requireAuth }
-from "../../middleware/auth.middleware";
+from "../../middleware/auth.middleware.js";
 
 import { validate }
-from "../../middleware/validation.middleware";
+from "../../middleware/validation.middleware.js";
 
 import {
   createSkillSchema,
   updateSkillSchema
-} from "./skills.validation";
+} from "./skills.validation.js";
 
 const router = Router();
 

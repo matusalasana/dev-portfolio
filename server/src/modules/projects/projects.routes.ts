@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { ProjectsController } from './projects.controller';
-import { requireAuth } from '../../middleware/auth.middleware';
-import { upload } from "../../middleware/upload.middleware";
-import { validate } from '../../middleware/validation.middleware';
-import { updateProjectSchema, createProjectSchema } from "./projects.validation"
+import { ProjectsController } from './projects.controller.js';
+import { requireAuth } from '../../middleware/auth.middleware.js';
+import { upload } from "../../middleware/upload.middleware.js";
+import { validate } from '../../middleware/validation.middleware.js';
+import { updateProjectSchema, createProjectSchema } from "./projects.validation.js"
 
 const router = Router();
 

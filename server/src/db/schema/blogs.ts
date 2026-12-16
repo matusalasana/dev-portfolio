@@ -7,7 +7,7 @@ import {
   boolean,
 } from "drizzle-orm/pg-core";
 
-import { categories } from "./categories";
+import { categories } from "./categories.js";
 
 export const blogs = pgTable("blogs", {
   id: uuid("id").defaultRandom().primaryKey(),

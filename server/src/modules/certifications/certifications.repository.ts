@@ -1,6 +1,6 @@
-import { db } from "../../db";
+import { db } from "../../db/index.js";
 import { certifications }
-from "../../db/schema/certifications";
+from "../../db/schema/certifications.js";
 
 import {
   desc,
@@ -9,7 +9,7 @@ import {
 
 import {
   CreateCertificationInput,
-} from "./certifications.validation";
+} from "./certifications.validation.js";
 
 const findAll = async () => {
   return db

@@ -1,10 +1,10 @@
 import express from "express";
-import routes from "./routes/index";
+import routes from "./routes/index.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { view } from "./middleware/console.middleware";
-import { CLIENT_ORIGIN } from "./configs/env";
-import { appTemplate } from "./templates/appTemplate";
+import { view } from "./middleware/console.middleware.js";
+import { CLIENT_ORIGIN } from "./configs/env.js";
+import { appTemplate } from "./templates/appTemplate.js";
 
 export const app = express();
 

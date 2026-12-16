@@ -4,7 +4,7 @@ import {
 } from "express";
 
 import { CategoriesService }
-from "./categories.service";
+from "./categories.service.js";
 
 const getCategories = async (
   _: Request,

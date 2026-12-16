@@ -1,5 +1,5 @@
-import { db } from "../../db";
-import { categories } from "../../db/schema/categories";
+import { db } from "../../db/index.js";
+import { categories } from "../../db/schema/categories.js";
 
 import {
   asc,
@@ -8,7 +8,7 @@ import {
 
 import {
   CreateCategoryInput,
-} from "./categories.validation";
+} from "./categories.validation.js";
 
 const findAll = async () => {
   return db

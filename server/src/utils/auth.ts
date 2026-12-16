@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import {
   JWT_SECRET,
   SALT_ROUNDS
-} from "../configs/env";
+} from "../configs/env.js";
 
 if (!JWT_SECRET) {
   throw new Error("JWT_SECRET is not defined");

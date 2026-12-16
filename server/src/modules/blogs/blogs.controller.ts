@@ -4,8 +4,8 @@ import {
 } from "express";
 
 import { BlogsService }
-from "./blogs.service";
-import { createBlogSchema, updateBlogSchema } from "./blogs.validation"
+from "./blogs.service.js";
+import { createBlogSchema, updateBlogSchema } from "./blogs.validation.js"
 
 const getBlogs = async (req: Request, res: Response) => {
   try {
